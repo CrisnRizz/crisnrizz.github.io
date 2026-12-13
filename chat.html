@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ask my AI | CrisnRizz/86st</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar: identical on every page -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            CrisnRizz <span>86st</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="chat.html" class="active">Ask my AI</a>
+        </nav>
+
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <section id="chat-section" class="page-section">
+
+            <div class="section-heading reveal">
+                <p>ASK MY AI</p>
+                <h2>Speak with my <span>AI version.</span></h2>
+            </div>
+
+            <div class="chat-box reveal">
+
+                <!-- Always visible: tells visitors who they are talking to -->
+                <p class="chat-notice">
+                    This is an AI assistant that answers on my behalf, using only
+                    the information I have given it. It is not me, and it may not
+                    know everything. For anything else, please use the Contact page.
+                </p>
+
+                <!-- JavaScript adds the messages inside this box -->
+                <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+                <!-- Starter questions: disappear after the first message -->
+                <div class="chat-suggestions" id="chat-suggestions">
+                    <button type="button" class="suggestion">What are your skills?</button>
+                    <button type="button" class="suggestion">Which servers have you worked on?</button>
+                    <button type="button" class="suggestion">What are you learning now?</button>
+                </div>
+
+                <form class="chat-form" id="chat-form">
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Ask about my work, skills or projects..."
+                        maxlength="300"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="button" id="chat-send">Send</button>
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

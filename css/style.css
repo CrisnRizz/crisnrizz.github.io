@@ -1,0 +1,1047 @@
+/* =========================================================
+   CrisnRizz 86st - style.css
+   Sections: 1 Variables | 2 Reset | 3 Base | 4 Navbar
+             5 Hero | 6 Featured projects | 7 Responsive
+   ========================================================= */
+
+/* 1. VARIABLES
+   Every color lives here. Change a value once and it updates
+   everywhere that uses var(--name). */
+:root {
+    --background: #09090d;
+    --surface: #14131a;
+    --text: #ffffff;
+    --text-muted: #a5a1ad;
+
+    --accent: #4C2673;          /* buttons */
+    --accent-dark: #70449c;     /* end of gradients */
+    --accent-light: #a477d1;    /* highlights, logo, labels */
+    --accent-lighter: #c49be8;  /* links */
+    --accent-glow: rgba(76, 38, 115, 0.35);
+
+    --border: rgba(255, 255, 255, 0.07);
+    --side-padding: 8%;         /* left/right space used by every section */
+}
+
+/* 2. RESET
+   Removes the browser's default spacing so we start from zero.
+   border-box makes padding count INSIDE an element's width. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. BASE */
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* Shows a clear outline when someone navigates with the keyboard (Tab) */
+a:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
+}
+
+/* 4. NAVBAR
+   position: fixed keeps it on screen while scrolling.
+   The blur makes content passing underneath look soft. */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px var(--side-padding);
+    z-index: 10;
+
+    background: rgba(9, 9, 13, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent-light);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--text);
+}
+
+/* 5. HERO
+   Flex column = items stacked vertically.
+   position: relative lets the glow (::before) position itself
+   inside the hero; overflow: hidden stops it spilling out. */
+#hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 85vh;
+    padding: 120px var(--side-padding);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+/* The purple glow: a blurred radial gradient circle behind the text */
+#hero::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);   /* centers it on that point */
+
+    background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+    filter: blur(40px);
+
+    z-index: -1;            /* behind the text */
+    pointer-events: none;   /* clicks pass through it */
+}
+
+#hero h1 {
+    font-size: clamp(42px, 6vw, 82px);  /* min, ideal, max size */
+    max-width: 900px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;            /* em scales with font size, px doesn't */
+    font-weight: 800;
+}
+
+/* Gradient text: paint a gradient as the background, clip it to the
+   letter shapes, then make the real text color transparent. */
+#hero h1 .highlight {
+    display: block;
+    background: linear-gradient(90deg, var(--text), var(--accent-light), var(--accent-dark));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+#hero p {
+    color: var(--text-muted);
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+#hero a {
+    color: var(--text);
+    background: var(--accent);
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+#hero a:hover {
+    background: var(--accent-dark);
+}
+
+/* 6. FEATURED PROJECTS */
+#featured-projects {
+    padding: 100px var(--side-padding);
+}
+
+.section-heading {
+    margin-bottom: 50px;
+}
+
+.section-heading > p {
+    color: var(--accent-light);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 5vw, 55px);
+}
+
+.section-heading h2 span {
+    color: var(--accent-light);
+}
+
+/* Grid: 2 equal columns (1fr = one share of the space) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(164, 119, 209, 0.5);
+}
+
+.project-image {
+    height: 250px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-end;
+    background-size: cover;
+    background-position: center;
+}
+
+.project-image span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.55);
+    padding: 9px 12px;
+    border-radius: 5px;
+}
+
+/* Temporary backgrounds until you add real screenshots */
+.minecraft-image { background: linear-gradient(135deg, #30204a, #101018); }
+.ai-image        { background: linear-gradient(135deg, #49276b, #101018); }
+
+.project-info {
+    padding: 28px;
+}
+
+.project-info h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.project-info a {
+    color: var(--accent-lighter);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* 7. RESPONSIVE
+   Media queries apply only when the screen is NARROWER than the
+   given width. They go last so they override the rules above. */
+
+/* Tablets */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: 1fr;     /* cards stack in one column */
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    :root {
+        --side-padding: 5%;
+    }
+
+    .navbar nav {
+        gap: 16px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    #hero {
+        padding-top: 140px;
+    }
+
+    #featured-projects {
+        padding: 70px var(--side-padding);
+    }
+
+    .project-image {
+        height: 200px;
+    }
+}
+
+/* 8. JAVASCRIPT-DRIVEN STYLES
+   JS only adds/removes classes; these rules define what they look like. */
+
+/* Hamburger button (hidden on desktop, shown on phones below) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* When open: top bar and bottom bar rotate into an X, middle fades */
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Scroll reveal: start invisible and 30px lower, then "visible" resets it.
+   "translate" is used instead of "transform" so it doesn't clash with
+   the card hover effect, which uses "transform". */
+.reveal {
+    opacity: 0;
+    translate: 0 30px;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Cards need their hover transitions kept alongside the reveal ones */
+.project-card.reveal {
+    transition: opacity 0.8s ease, translate 0.8s ease,
+                transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Phone menu: a dropdown panel under the navbar */
+@media (max-width: 600px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navbar nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px var(--side-padding);
+
+        background: rgba(9, 9, 13, 0.95);
+        border-bottom: 1px solid var(--border);
+
+        visibility: hidden;          /* also blocks clicks and Tab focus */
+        opacity: 0;
+        translate: 0 -10px;
+        transition: opacity 0.3s ease, translate 0.3s ease, visibility 0.3s;
+    }
+
+    .navbar nav.open {
+        visibility: visible;
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    .navbar nav a {
+        font-size: 16px;
+    }
+}
+
+/* Respect users who turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}
+
+/* 9. SHARED + ABOUT PAGE */
+
+/* Reusable section spacing (replaces repeating padding on every section) */
+.page-section {
+    padding: 100px var(--side-padding);
+}
+
+/* First section needs extra space so the fixed navbar doesn't cover it */
+#about-intro {
+    padding-top: 160px;
+}
+
+/* Reusable button (same look as the hero button) */
+.button {
+    display: inline-block;
+    color: var(--text);
+    background: var(--accent);
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.button:hover {
+    background: var(--accent-dark);
+}
+
+.text-link {
+    color: var(--accent-lighter);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Photo (left, 1 share) + text (right, 2 shares) */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.about-photo {
+    aspect-ratio: 4 / 3;            /* keeps a fixed shape at any width */
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;               /* clips the photo to the rounded corners */
+    background: linear-gradient(135deg, #30204a, #101018);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* fills the box without stretching */
+}
+
+.about-text p {
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-text .button {
+    margin-top: 15px;
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* No "transition" here on purpose: it is set in .skill-card.reveal below.
+   A later rule with the same specificity would overwrite the reveal one. */
+.skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.skill-card.reveal {
+    transition: opacity 0.8s ease, translate 0.8s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    border-color: rgba(164, 119, 209, 0.5);
+}
+
+.skill-status {
+    display: block;
+    color: var(--accent-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.skill-card ul {
+    list-style: none;
+}
+
+/* Custom bullet: a small purple dot drawn with ::before */
+.skill-card li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.skill-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-light);
+}
+
+.skills-note {
+    margin-top: 40px;
+    max-width: 700px;
+    padding-left: 20px;
+    border-left: 3px solid var(--accent);
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Experience preview */
+.experience-text {
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.tag {
+    padding: 10px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+/* About page responsive */
+@media (max-width: 900px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+        max-width: 480px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .page-section {
+        padding: 70px var(--side-padding);
+    }
+
+    #about-intro {
+        padding-top: 130px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text p {
+        font-size: 16px;
+    }
+}
+
+/* 10. PROJECTS PAGE
+   Paste this at the very end of css/style.css */
+
+/* First section sits under the fixed navbar, like #about-intro */
+#projects-intro {
+    padding-top: 160px;
+    padding-bottom: 40px;
+}
+
+/* Small labels reused across the cards */
+.work-role {
+    display: block;
+    color: var(--accent-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.work-label {
+    color: var(--text);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.work-meta {
+    display: block;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Featured card (HyperRunes): description on the left, list on the right */
+.featured-work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 45px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.featured-work h3 {
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 16px;
+}
+
+.featured-work p {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.featured-work .work-label {
+    color: var(--text);
+    margin-bottom: 18px;
+}
+
+/* Bullet list with purple dots (same technique as the skill cards) */
+.bullet-list {
+    list-style: none;
+}
+
+.bullet-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.bullet-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-light);
+}
+
+/* Grid of the other servers */
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.work-card {
+    display: flex;               /* lets the chips sit at the bottom of every card */
+    flex-direction: column;
+
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.work-card:hover {
+    border-color: rgba(164, 119, 209, 0.5);
+}
+
+.work-card h3 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.work-card p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.work-card .work-label {
+    margin-top: auto;            /* pushes this label and the chips to the bottom */
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+/* Contribution chips */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    padding: 7px 12px;
+    font-size: 12px;
+    color: var(--accent-lighter);
+    background: rgba(76, 38, 115, 0.25);
+    border: 1px solid rgba(164, 119, 209, 0.25);
+    border-radius: 999px;
+}
+
+/* Reveal + hover transitions: same fix as .skill-card.reveal.
+   Without this, the card's own transition would cancel the fade-in. */
+.work-card.reveal {
+    transition: opacity 0.8s ease, translate 0.8s ease, border-color 0.3s ease;
+}
+
+/* Projects page responsive */
+@media (max-width: 900px) {
+    .featured-work {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #projects-intro {
+        padding-top: 130px;
+    }
+
+    .featured-work {
+        padding: 24px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 11. AI & AUTOMATION (placeholder card)
+   Paste this at the end of css/style.css too */
+ 
+/* Smooth scrolling for links like projects.html#ai-automation.
+   scroll-padding-top stops the section hiding under the fixed navbar. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+ 
+/* Dashed border = "empty slot" look */
+.work-card.coming-soon {
+    border-style: dashed;
+    border-color: rgba(164, 119, 209, 0.35);
+}
+ 
+.work-card.coming-soon:hover {
+    border-color: rgba(164, 119, 209, 0.7);
+}
+ 
+.work-card.coming-soon p {
+    margin-bottom: 0;
+}
+
+/* 12. CHAT PAGE
+   Paste this at the very end of css/style.css */
+
+#chat-section {
+    padding-top: 160px;
+}
+
+/* The whole chat window */
+.chat-box {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* "This is an AI" notice at the top */
+.chat-notice {
+    padding: 14px 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    background: rgba(76, 38, 115, 0.15);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Message area: fixed height, scrolls when full */
+.chat-messages {
+    height: 420px;
+    overflow-y: auto;
+    padding: 24px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* One bubble */
+.message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;        /* keeps line breaks from the AI's answer */
+    overflow-wrap: anywhere;      /* breaks very long words instead of overflowing */
+}
+
+/* AI on the left, visitor on the right */
+.message.ai {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.06);
+    border-bottom-left-radius: 4px;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: var(--accent);
+    border-bottom-right-radius: 4px;
+}
+
+/* Typing dots: three dots fade in and out, each one slightly later */
+.message.typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.message.typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: blink 1.2s infinite ease-in-out;
+}
+
+.message.typing span:nth-child(2) { animation-delay: 0.2s; }
+.message.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0.25; }
+    40%           { opacity: 1; }
+}
+
+/* Starter questions */
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 20px 18px;
+}
+
+/* display:flex above would override the HTML "hidden" attribute,
+   so we have to restore it ourselves. */
+.chat-suggestions[hidden] {
+    display: none;
+}
+
+.suggestion {
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--accent-lighter);
+    background: rgba(76, 38, 115, 0.25);
+    border: 1px solid rgba(164, 119, 209, 0.25);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.suggestion:hover {
+    background: rgba(76, 38, 115, 0.5);
+}
+
+/* Input row */
+.chat-form {
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;                 /* lets the input shrink on small screens */
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 16px;              /* 16px stops iPhones zooming in when typing */
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.chat-form input:focus {
+    outline: none;
+    border-color: var(--accent-light);
+}
+
+/* .button was made for links; these lines make it work as a <button> */
+.chat-form .button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.chat-form input:disabled,
+.chat-form .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    #chat-section {
+        padding-top: 130px;
+    }
+
+    .chat-messages {
+        height: 360px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+}
+
+/* 13. CONTACT PAGE + NAV BUTTON
+   Paste this at the very end of css/style.css */
+
+/* "Ask my AI" in the navbar, styled as a pill button */
+.navbar nav a.nav-cta {
+    padding: 8px 16px;
+    color: var(--accent-lighter);
+    border: 1px solid rgba(164, 119, 209, 0.4);
+    border-radius: 999px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navbar nav a.nav-cta:hover,
+.navbar nav a.nav-cta.active {
+    color: var(--text);
+    background: var(--accent);
+}
+
+/* Contact page */
+#contact-section {
+    padding-top: 160px;
+}
+
+.contact-intro {
+    max-width: 600px;
+    margin-bottom: 40px;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* The whole card is one link, so the entire area is clickable */
+.contact-card {
+    display: block;
+    padding: 28px;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.contact-card:hover {
+    border-color: rgba(164, 119, 209, 0.5);
+}
+
+.contact-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--accent-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.contact-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    overflow-wrap: anywhere;      /* long emails wrap instead of overflowing */
+}
+
+.contact-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.contact-arrow {
+    color: var(--accent-lighter);
+}
+
+/* Same fix as the other cards: keep the reveal fade AND the hover color */
+.contact-card.reveal {
+    transition: opacity 0.8s ease, translate 0.8s ease, border-color 0.3s ease;
+}
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #contact-section {
+        padding-top: 130px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
