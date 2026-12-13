@@ -32,7 +32,8 @@ nav.querySelectorAll('a').forEach((link) => {
 const currentPage = location.pathname.split('/').pop() || 'index.html';
 
 nav.querySelectorAll('a').forEach((link) => {
-    link.classList.toggle('active', link.getAttribute('href') === currentPage);
+    const linkPage = link.getAttribute('href').split('/').pop() || 'index.html';
+    link.classList.toggle('active', linkPage === currentPage);
 });
 
 
